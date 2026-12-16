@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Volatility: five tech stocks compared</title>
+<meta name="description" content="A GARCH(1,1) pipeline comparing volatility and Value at Risk across AAPL, AMZN, GOOGL, META and MSFT, with a live dashboard.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16241A;background:#F6FBF6;line-height:1.55}
+.w{max-width:1120px;margin:auto;padding:64px 24px}
+h1,h2,h3,.stat b,.logo{font-family:'Space Grotesk',sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,8vw,72px);max-width:900px}
+h2{font-size:42px;margin-bottom:24px}
+p{font-size:19px;max-width:720px;color:#3F5243}
+header{border-bottom:1px solid #C8E6C9}
+header .w,.flex{display:flex;flex-wrap:wrap;gap:20px}
+header .w{padding-top:20px;padding-bottom:20px;justify-content:space-between}
+.logo{font-size:20px;font-weight:700}
+nav a{margin-left:20px;color:#16241A;text-decoration:none}
+.btn{background:#1B5E20;color:#fff;text-decoration:none;font-weight:600;padding:16px 28px;border-radius:10px}
+.alt{background:#C8E6C9;color:#14301A}
+.stat{flex:1 1 190px;background:#C8E6C9;border-radius:16px;padding:28px}
+.stat b{display:block;font-size:56px;margin-bottom:8px}
+.white{background:#fff;border-block:1px solid #C8E6C9}
+.row{display:flex;align-items:center;gap:12px;margin:12px 0}
+.row b{width:64px}
+.track{flex:1}
+.track i{display:block;height:22px;background:#1B5E20;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin-top:32px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #C8E6C9}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">Stock Volatility</span><nav><a href="#findings">Findings</a><a href="#pipeline">Pipeline</a><a href="#limits">Limits</a></nav></div></header>
+<main>
+<div class="w">
+<h1>How risky are five big tech stocks?</h1>
+<p>A comparison of volatility in AAPL, AMZN, GOOGL, META and MSFT from 2018 to 2024, from daily prices to a live dashboard.</p>
+<div class="flex"><a class="btn" href="https://stockvolatilitypipeline-httaxrurythaxwryycg2pz.streamlit.app/">Open the live dashboard</a><a class="btn alt" href="https://github.com/chidozinyakatira/Stock_volatility_pipeline">View the code on GitHub</a></div>
+</div>
+<div class="w flex" style="padding-top:0"><div class="stat"><b>3.9%</b><span>META’s 95% daily Value at Risk, the largest of the five</span></div><div class="stat"><b>0.96</b><span>AAPL’s persistence (α + β), the highest of the five</span></div><div class="stat"><b>5</b><span>Tech stocks compared, 2018 to 2024</span></div></div>
+<section id="findings" class="white"><div class="w">
+<h2>What the data says</h2>
+<p>95% daily Value at Risk is the loss that was exceeded on only 5% of trading days.</p>
+<div class="row"><b>META</b><div class="track"><i style="width:100%"></i></div><span>3.9%</span></div><div class="row"><b>AMZN</b><div class="track"><i style="width:87%"></i></div><span>3.4%</span></div><div class="row"><b>GOOGL</b><div class="track"><i style="width:78%"></i></div><span>3.0%</span></div><div class="row"><b>AAPL</b><div class="track"><i style="width:78%"></i></div><span>3.0%</span></div><div class="row"><b>MSFT</b><div class="track"><i style="width:75%"></i></div><span>2.9%</span></div>
+<table><tr><th>Stock</th><th>95% daily VaR</th><th>Persistence (α + β)</th></tr><tr><td>META</td><td>3.9%</td><td>0.86</td></tr><tr><td>AMZN</td><td>3.4%</td><td>0.96</td></tr><tr><td>GOOGL</td><td>3.0%</td><td>0.93</td></tr><tr><td>AAPL</td><td>3.0%</td><td>0.96</td></tr><tr><td>MSFT</td><td>2.9%</td><td>0.96</td></tr></table>
+<p>Persistence close to 1 means volatility shocks fade slowly. META had the largest daily risk but the lowest persistence.</p>
+</div></section>
+<section id="pipeline"><div class="w"><h2>Pipeline</h2><div class="flex"><div class="stat"><h3>Yahoo Finance</h3><span>Daily prices downloaded with yfinance</span></div><div class="stat"><h3>Log returns</h3><span>Prices converted in Python with pandas</span></div><div class="stat"><h3>GARCH(1,1)</h3><span>Conditional volatility fitted per stock</span></div><div class="stat"><h3>Risk and cycles</h3><span>Historical VaR and spectral analysis</span></div><div class="stat"><h3>Streamlit</h3><span>Results served in a live dashboard</span></div></div></div></section>
+<section id="limits" class="white"><div class="w"><h2>Limitations</h2>
+<p>The data stops at the end of 2024. The GARCH model assumes normally distributed errors, which can understate extreme moves. Value at Risk is based on past returns and does not predict future losses.</p></div></section>
+</main>
+<footer class="w">Built by Chido Zinyakatira · <a href="https://chidozinyakatira.github.io/Portfolio_Site/">Portfolio</a></footer>
+</body>
+</html>
